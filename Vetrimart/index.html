@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Document</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="CSS/style.css" />
+</head>
+
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo">VETRIMART</div>
+    <div class="search-area">
+      <select id="categoryFilter" aria-label="Filter categories">
+        <option value="all">All Categories</option>
+        <option value="grocery">Grocery</option>
+        <option value="mobile">Mobile</option>
+        <option value="dress">Dress</option>
+        <option value="laptop">Laptop</option>
+        <option value="home-furniture">Home & Furniture</option>
+        <option value="toys">Toys</option>
+      </select>
+      <input type="text" id="searchInput" placeholder="Search products..." aria-label="Search products" />
+      <button class="search-btn" title="Search" id="searchButton" aria-label="Search">
+        <i class="fas fa-search"></i>
+      </button>
+    </div>
+    <div class="nav-links">
+      <button id="signupBtn" title="Sign Up" aria-label="Sign Up">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M12 12c2.7 0 5-2.3 5-5s-2.3-5-5-5-5 2.3-5 5 2.3 5 5 5zm0 2c-3.3 0-10 1.7-10 5v3h20v-3c0-3.3-6.7-5-10-5z" />
+        </svg> Sign Up
+      </button>
+      <button id="loginBtn" title="Log In" aria-label="Log In">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M10 17v-3h4v-2h-4v-3l-5 4 5 4zm5-14h-8c-1.1 0-2 .9-2 2v5h2v-5h8v14h-8v-5h-2v5c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2v-14c0-1.1-.9-2-2-2z" />
+        </svg> Login
+      </button>
+      <button id="logoutBtn" title="Log Out" aria-label="Log Out" style="display: none;">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M16 13v-2H7V8l-5 4 5 4v-3zM20 3h-8c-1.1 0-2 .9-2 2v3h2V5h8v14h-8v-3h-2v3c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z" />
+        </svg> Log Out
+      </button>
+      <button id="cartBtn" title="Cart" aria-label="Cart">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M7 18c-1.104 0-2 .896-2 2 0 1.104.896 2 2 2s2-.896 2-2c0-1.104-.896-2-2-2zm0 2h10v-2h-10v2zm11-6v-3h-14v3h14zm-8-3h2v3h-2v-3z" />
+        </svg> Cart (<span id="cartCount">0</span>)
+      </button>
+    </div>
+    <div id="welcome-msg" role="status" aria-live="polite"></div>
+  </nav>
+
+  <!-- Banner Section -->
+  <div class="banner-section" aria-label="Today's Deals banner">
+    <!-- Deals products will be inserted here -->
+  </div>
+
+  <!-- Categories container (initial view) -->
+  <div id="categories-container" tabindex="0" aria-label="Product categories"></div>
+
+  <!-- Products container (shown on category/product display) -->
+  <div id="products-container" tabindex="0" aria-live="polite" style="display:none;"></div>
+
+  <!-- Signup Popup -->
+  <div class="popup-bg" id="signupPopup" role="dialog" aria-modal="true" aria-labelledby="signupTitle">
+    <div class="popup-content">
+      <h2 id="signupTitle">Sign Up</h2>
+      <button class="cancel-btn" id="signupCancel" aria-label="Cancel signup">Cancel</button>
+      <span class="close-btn" id="signupClose" aria-label="Close signup">&times;</span>
+      <form id="signupForm" novalidate>
+        <label for="signupUsername">Username</label>
+        <input type="text" id="signupUsername" name="signupUsername" required autocomplete="username" />
+        <label for="signupEmail">Email Id</label>
+        <input type="email" id="signupEmail" name="signupEmail" required autocomplete="email" />
+        <label for="signupPassword">Password</label>
+        <input type="password" id="signupPassword" name="signupPassword" required autocomplete="new-password" />
+        <button type="submit">Sign Up</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Login Popup -->
+  <div class="popup-bg" id="loginPopup" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <div class="popup-content">
+      <h2 id="loginTitle">Log In</h2>
+      <button class="cancel-btn" id="loginCancel" aria-label="Cancel login">Cancel</button>
+      <span class="close-btn" id="loginClose" aria-label="Close login">&times;</span>
+      <form id="loginForm" novalidate>
+        <label for="loginEmail">Email Id</label>
+        <input type="email" id="loginEmail" name="loginEmail" required autocomplete="username" />
+        <label for="loginPassword">Password</label>
+        <input type="password" id="loginPassword" name="loginPassword" required autocomplete="current-password" />
+        <button type="submit">Log In</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Cart Page -->
+  <div id="cart-page" aria-label="Shopping cart page" style="display:none;">
+    <header>
+      <div id="cart-page-header-title">Shopping Cart</div>
+      <button id="cancel-cart-btn" aria-label="Cancel and return home">Cancel</button>
+    </header>
+
+    <div id="cart-items-list" tabindex="0" aria-live="polite" aria-relevant="additions removals"></div>
+
+    <div id="cart-total-container" aria-live="polite"
+      style="font-weight:bold; font-size:18px; text-align:right; padding: 10px 25px; border-top: 2px solid #b12704; color: #b12704; margin-top: 15px;">
+      Total: ₹<span id="cart-total-amount">0</span>
+    </div>
+    <button id="add-product-redirect-btn" aria-label="Add more products"
+      style="margin-top: 20px; padding: 10px 20px; background-color: #ffd814; border: none; border-radius: 6px; font-weight: bold; cursor: pointer;">
+      Add product
+    </button>
+
+
+    <form id="checkout-form-page" aria-label="Checkout form" style="display:none;">
+      <label for="fullname-page">Full Name</label>
+      <input type="text" id="fullname-page" name="fullname" required />
+      <label for="address-page">Address</label>
+      <input type="text" id="address-page" name="address" required />
+      <label for="payment-page">Payment Method</label>
+      <select id="payment-page" name="payment" required>
+        <option value="">Select</option>
+        <option value="creditcard">Credit Card</option>
+        <option value="paypal">PayPal</option>
+        <option value="cod">Cash on Delivery</option>
+      </select>
+
+      <div id="card-details-page" style="display:none;">
+        <label for="cardNumber-page">Card Number</label>
+        <input type="text" id="cardNumber-page" name="cardNumber" maxlength="19" placeholder="xxxx xxxx xxxx xxxx"
+          pattern="[0-9\s]{13,19}" />
+        <label for="expiry-page">Expiry Date</label>
+        <input type="month" id="expiry-page" name="expiry" />
+        <label for="cvv-page">CVV</label>
+        <input type="password" id="cvv-page" name="cvv" maxlength="4" minlength="3" placeholder="xxx"
+          pattern="[0-9]{3,4}" />
+      </div>
+
+      <button type="submit" id="place-order-btn-page">Place Order</button>
+    </form>
+
+    <div id="thankyou-msg-page" role="alert" aria-live="assertive" style="display:none;">Thank you for your order! 🎉
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-container">
+      <div class="footer-section about-us">
+        <h3>About Us</h3>
+        <p>VETRIMART offers quality products and great customer service. Our mission is to provide convenience and value
+          in online shopping.</p>
+      </div>
+      <div class="footer-section quick-links">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#">Shop</a></li>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-section support">
+        <h3>Support</h3>
+        <ul>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Returns</a></li>
+          <li><a href="#">Shipping</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </div>
+      <div class="footer-section follow-us">
+        <h3>Follow Us</h3>
+        <div class="social-icons">
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-facebook"></i></a>
+          <a href="#"><i class="fab fa-linkedin"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">&copy; 2025 VETRIMART. All rights reserved.</div>
+  </footer>
+
+  <script src="JS/main.js"></script>
+</body>
+
+</html>
